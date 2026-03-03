@@ -7,16 +7,29 @@
 <h3>Add Customer</h3>
 <div id="form">
   <form th:action="@{/customers/create}" th:object="${customer}"
-        method="POST" novalidate="novalidate">
+        method="POST">
     <input type="hidden" th:field="*{id}"/>
     <div>
-      <label for="firstname">FirstName</label>
-      <input type="text" id="firstname" th:field="*{firstName}"/>
+      <label for="firstName">FirstName</label>
+      <input type="text" id="firstName" th:field="*{firstName}"/>
+      <div class="text-danger mt-1" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}">FirstName Error</div>
     </div>
     <div>
-      <label for="lastname">LastName</label>
-      <input type="text" id="lastname" th:field="*{lastName}"/>
+      <label for="lastName">LastName</label>
+      <input type="text" id="lastName" th:field="*{lastName}"/>
     </div>
+    <div class="mb-3">
+      <label for="number" class="form-label">Phone Number:</label>
+      <input type="text" id="number" class="form-control" th:field="*{number}">
+      <div class="text-danger mt-1" th:if="${#fields.hasErrors('number')}"
+           th:errors="*{number}">Phone Error</div>
+    </div>
+    <tr>
+      <td>Birth Date:</td>
+      <td>
+        <input type="text" th:field="*{birthDate}"/>
+      </td>
+    </tr>
     <div>
       <label for="province">Province</label>
       <select id="province" th:field="*{province}">

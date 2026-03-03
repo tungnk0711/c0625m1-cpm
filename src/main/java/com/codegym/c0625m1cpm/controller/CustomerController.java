@@ -6,6 +6,8 @@ import com.codegym.c0625m1cpm.service.ICustomerService;
 import com.codegym.c0625m1cpm.service.IProvinceService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -46,8 +48,14 @@ public class CustomerController {
     }
 
     @PostMapping("/create")
-    public String create(@ModelAttribute("customer") Customer customer) {
+    public ModelAndView create(@Validated @ModelAttribute("customer") Customer customer, BindingResult bindingResult) {
+        new Customer().validate(customer, bindingResult);
+        if (bindingResult.hasFieldErrors()) {
+            ModelAndView modelAndView = new ModelAndView("/customer/create");
+            //modelAndView.addObject("customer", new Customer());
+            return modelAndView;
+        }
         customerService.save(customer);
-        return "redirect:/customers";
+        return new ModelAndView("/customer/list");
     }
 }
