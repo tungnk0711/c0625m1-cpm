@@ -31,9 +31,11 @@ public class CustomerController {
     }
 
     @GetMapping
-    public ModelAndView listCustomer() {
+    public ModelAndView listCustomer() throws Exception {
         //List<Customer> customerList = customerService.findByLastName("Nguyen Cong");
-        //List<Customer> customerList = customerService.findByLastNameWithQuery("Bui Manh");
+
+        List<Customer> customerList = customerService.findByLastNameWithQuery("Phan Van");
+        //Iterable<Customer> customerIterable = customerService.findAllWithException();
         ModelAndView modelAndView = new ModelAndView("/customer/list");
         Iterable<Customer> customers = customerService.findAll();
         modelAndView.addObject("customers", customers);

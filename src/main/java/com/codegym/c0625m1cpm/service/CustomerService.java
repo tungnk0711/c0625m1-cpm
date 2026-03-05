@@ -14,7 +14,7 @@ public class CustomerService implements ICustomerService{
     @Autowired
     private ICustomerRepository customerRepository;
     @Override
-    public Iterable<Customer> findAll() {
+    public Iterable<Customer> findAll(){
         return customerRepository.findAll();
     }
 
@@ -39,7 +39,17 @@ public class CustomerService implements ICustomerService{
     }
 
     @Override
-    public List<Customer> findByLastNameWithQuery(String lastName) {
-        return customerRepository.findByLastNameWithQuerykajkajsdfksjdfhkjsdfhkjsdfkhsdkfjhksdjfhksdfkjs(lastName);
+    public List<Customer> findByLastNameWithQuery(String lastName) throws Exception {
+        List<Customer> customerList = customerRepository.findByLastNameWithQuerykajkajsdfksjdfhkjsdfhkjsdfkhsdkfjhksdjfhksdfkjs(lastName);
+        if(customerList.size() != 0){
+            return customerList;
+        }else {
+            throw new Exception("customer not found!");
+        }
+    }
+
+    @Override
+    public Iterable<Customer> findAllWithException() throws Exception {
+        throw new Exception("a dummy exception");
     }
 }
